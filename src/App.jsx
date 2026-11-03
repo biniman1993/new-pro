@@ -215,7 +215,7 @@ const App = () => {
                 <BrandShowcase />
                 <AboutCards />
                 <LetUsMeet />
-                <NewArrivals />
+              
               </div>
             }
           />
