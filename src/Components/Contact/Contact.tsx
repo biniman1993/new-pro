@@ -9,7 +9,6 @@ import React, {
 } from "react";
 
 import emailjs from "@emailjs/browser";
-import contactHeroImage from "../../assets/contact page.jpeg";
 import shopImage from "../../assets/shop/shop0.webp";
 import shopImage2 from "../../assets/shop/shop1.webp";
 import shopImage3 from "../../assets/shop/shop2.webp";
@@ -42,7 +41,6 @@ import {
   Building,
   Navigation,
   ArrowRight,
-  X,
   Linkedin, // Make sure these exist
   ExternalLink, // Make sure these exist
 } from "lucide-react";
@@ -61,28 +59,6 @@ const Contact = () => {
   const [visibleSections, setVisibleSections] = useState<Set<string>>(
     new Set(),
   );
-  const [selectedShopImage, setSelectedShopImage] = useState<{
-    img: string;
-    title: string;
-    subtitle: string;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!selectedShopImage) return;
-
-    const previousBodyOverflow = document.body.style.overflow;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedShopImage(null);
-    };
-
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousBodyOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedShopImage]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -197,12 +173,6 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
       email: "DegimTsegaye@gmail.com",
       phone: "+251903712398",
     },
-    {
-      name: "Biniyam Abera",
-      role: "IT Coordinator",
-      email: "biniyamaberagirma@gmail.com",
-      phone: "0902914538",
-    },
   ];
 
   const faqItems = [
@@ -251,9 +221,10 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
       <section className="relative overflow-hidden pt-32 pb-20 bg-gradient-to-br from-[#143057] via-[#2a5da5] to-[#143057]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center opacity-20"
+          className="absolute inset-0 bg-cover bg-center opacity-15 z-0"
           style={{
-            backgroundImage: `url(${contactHeroImage})`,
+            backgroundImage:
+              'url("https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=2400")',
           }}
         />
         <div
@@ -265,7 +236,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         <div className="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-gradient-to-r from-[#ff7b16]/5 to-[#2a5da5]/5 rounded-full blur-3xl transform -translate-x-1/2 -translate-y-1/2" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 text-center -mt-8 sm:-mt-12 md:-mt-16 lg:mt-0">
-          <div className="inline-block px-6 py-2 bg-[#ff8419]/15 backdrop-blur-sm rounded-full border border-[#ff8419]/40 text-[#ffb266] font-semibold text-sm uppercase tracking-wider mb-6 animate-fade-in">
+          <div className="inline-block px-6 py-2 bg-white/20 backdrop-blur-sm rounded-full border border-white/30 text-white font-semibold text-sm uppercase tracking-wider mb-6 animate-fade-in">
             Get in Touch
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 animate-slide-up">
@@ -286,7 +257,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
                 className="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-6 flex items-center gap-4 hover:bg-white/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl animate-slide-up"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="w-14 h-14 bg-[#ff8419]/15 border border-[#ff8419]/25 rounded-xl flex items-center justify-center text-[#ff8419] shadow-lg transform hover:rotate-12 transition-transform duration-300">
+                <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center text-[#2a5da5] shadow-lg transform hover:rotate-12 transition-transform duration-300">
                   <stat.icon size={24} />
                 </div>
                 <div>
@@ -347,35 +318,37 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
               : "opacity-0 translate-y-10"
           }`}
         >
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-100 rounded-full text-xs font-semibold uppercase tracking-wider text-[#2a5da5] mb-5">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-100 rounded-full text-xs font-bold uppercase tracking-widest text-[#2a5da5] mb-6 shadow-sm animate-fade-in">
               <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff7b16] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff7b16]"></span>
               </span>
               Contact Center
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 tracking-tight">
+            <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-6 tracking-tight">
               Let's{" "}
-              <span className="text-[#2a5da5]">Connect</span>
+              <span className="text-[#2a5da5] animate-gradient">Connect</span>
             </h2>
-            <p className="text-slate-600 text-base max-w-2xl mx-auto">
+            <p className="text-slate-500 text-lg max-w-2xl mx-auto font-medium">
               Expert support is just a click away. Reach out through our
               dedicated channels for immediate assistance.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Phone Card */}
-            <div className="bg-gradient-to-br from-white via-blue-50/70 to-white rounded-2xl p-6 border border-blue-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2a5da5]/40 hover:shadow-lg hover:shadow-[#2a5da5]/10">
+            <div className="group relative bg-white rounded-[2.5rem] p-8 shadow-xl shadow-slate-200/50 border border-slate-50 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#2a5da5]/20">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#2a5da5]/5 rounded-bl-full -mr-10 -mt-10 transition-transform duration-500 group-hover:scale-150" />
 
-              <div>
-                <div className="inline-flex p-3 bg-blue-50 text-[#2a5da5] rounded-xl mb-5">
-                  <Phone size={24} strokeWidth={2} />
+              <div className="relative z-10">
+                <div className="inline-flex p-4 bg-[#2a5da5] text-white rounded-2xl shadow-lg shadow-[#2a5da5]/30 mb-8 transform group-hover:rotate-6 transition-transform duration-500">
+                  <Phone size={28} strokeWidth={2.5} />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-1">
+                <h3 className="text-2xl font-bold text-slate-800 mb-2">
                   Call Support
                 </h3>
-                <p className="text-slate-500 text-sm mb-5">
+                <p className="text-slate-500 text-sm mb-6 font-medium">
                   24/7 Priority Hotline
                 </p>
 
@@ -388,12 +361,12 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
                     <a
                       key={i}
                       href={`tel:${item.num.replace(/\s/g, "")}`}
-                      className="flex items-center justify-between gap-3 p-3 bg-slate-50 hover:bg-blue-50 rounded-xl transition-colors duration-200"
+                      className="flex items-center justify-between p-4 bg-slate-50 hover:bg-[#2a5da5] hover:text-white rounded-2xl transition-all duration-300 group/item transform hover:scale-105"
                     >
-                      <span className="text-sm font-medium text-slate-600">
+                      <span className="text-xs font-bold uppercase tracking-wider opacity-70">
                         {item.icon} {item.label}
                       </span>
-                      <span className="font-medium text-base text-slate-800 whitespace-nowrap">
+                      <span className="font-bold text-sm tracking-tight">
                         {item.num}
                       </span>
                     </a>
@@ -403,16 +376,17 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
             </div>
 
             {/* Email Card */}
-            <div className="bg-gradient-to-br from-white via-orange-50/70 to-white rounded-2xl p-6 border border-orange-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#ff7b16]/40 hover:shadow-lg hover:shadow-[#ff7b16]/10">
+            <div className="group relative bg-white rounded-[2.5rem] p-8 shadow-xl shadow-slate-200/50 border border-slate-50 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#ff7b16]/20">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#ff7b16]/5 rounded-bl-full -mr-10 -mt-10 transition-transform duration-500 group-hover:scale-150" />
 
-              <div>
-                <div className="inline-flex p-3 bg-orange-50 text-[#ff7b16] rounded-xl mb-5">
-                  <Mail size={24} strokeWidth={2} />
+              <div className="relative z-10">
+                <div className="inline-flex p-4 bg-[#ff7b16] text-white rounded-2xl shadow-lg shadow-[#ff7b16]/30 mb-8 transform group-hover:rotate-6 transition-transform duration-500">
+                  <Mail size={28} strokeWidth={2.5} />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-1">
+                <h3 className="text-2xl font-bold text-slate-800 mb-2">
                   Digital Inquiry
                 </h3>
-                <p className="text-slate-500 text-sm mb-5">
+                <p className="text-slate-500 text-sm mb-6 font-medium">
                   Response within 2 hours
                 </p>
 
@@ -425,12 +399,12 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
                     <a
                       key={i}
                       href={`mailto:${item.mail}`}
-                      className="flex flex-col p-3 bg-slate-50 hover:bg-orange-50 rounded-xl transition-colors duration-200"
+                      className="flex flex-col p-4 bg-slate-50 hover:bg-[#ff7b16] hover:text-white rounded-2xl transition-all duration-300 group/item transform hover:scale-105"
                     >
-                      <span className="text-sm font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                      <span className="text-[10px] font-black uppercase tracking-[0.2em] mb-1 opacity-60">
                         {item.label}
                       </span>
-                      <span className="font-medium text-base text-slate-800 truncate">
+                      <span className="font-bold text-xs truncate">
                         {item.mail}
                       </span>
                     </a>
@@ -440,24 +414,26 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
             </div>
 
             {/* Address Card */}
-            <div className="group bg-gradient-to-br from-white via-blue-50/70 to-white rounded-2xl p-6 border border-blue-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2a5da5]/40 hover:shadow-lg hover:shadow-[#2a5da5]/10">
+            <div className="group relative bg-slate-900 rounded-[2.5rem] p-8 shadow-2xl shadow-slate-900/20 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[#2a5da5]/30">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -mr-20 -mt-20 transition-transform duration-500 group-hover:scale-150" />
 
-              <div className="flex flex-col h-full">
-                <div className="inline-flex p-3 bg-blue-50 text-[#2a5da5] rounded-xl mb-5 self-start">
-                  <MapPin size={24} strokeWidth={2} />
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="inline-flex p-4 bg-white/10 text-white backdrop-blur-md rounded-2xl mb-8 self-start transform group-hover:rotate-6 transition-transform duration-500">
+                  <MapPin size={28} strokeWidth={2.5} />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-1">
-                  Visit Shop
+                <h3 className="text-2xl font-bold text-white mb-2">
+                  Visit Office
                 </h3>
-                <p className="text-slate-500 text-sm mb-5">
-                  Main District
+                <p className="text-slate-400 text-sm mb-6 font-medium">
+                  Headquarters
                 </p>
 
-                <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-5">
-                  <p className="text-slate-600 text-base leading-relaxed">
-                    Garad Building, 1st Floor, Shop No. 04,
-                    <br />
-                    Near ELEL Hotel, Kazanchis,
+                <div className="bg-white/5 rounded-2xl p-5 border border-white/10 mb-6 backdrop-blur-sm">
+                  <p className="text-white font-bold mb-1">
+                    Garad Building, 1st Floor
+                  </p>
+                  <p className="text-slate-400 text-xs leading-relaxed">
+                    Shop #04, Kazanchis Area
                     <br />
                     Addis Ababa, Ethiopia
                   </p>
@@ -467,7 +443,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
                   href="https://maps.app.goo.gl/ziocb8Wh4AhG7LkT7"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-auto flex items-center justify-center gap-2 w-full py-3 bg-[#2a5da5] text-white rounded-xl hover:bg-[#ff7b16] transition-colors duration-200 font-medium text-sm"
+                  className="mt-auto flex items-center justify-center gap-2 w-full py-4 bg-white text-slate-900 rounded-2xl hover:bg-[#2a5da5] hover:text-white transition-all duration-300 font-bold text-sm transform hover:scale-105"
                 >
                   Get Live Directions
                   <ArrowRight
@@ -480,20 +456,20 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
           </div>
 
           {/* Quick Action Bar */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-5 p-5 bg-white rounded-2xl border border-slate-200 shadow-sm">
-            <span className="text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <div className="mt-16 flex flex-wrap items-center justify-center gap-6 p-6 bg-slate-50/50 backdrop-blur-sm rounded-[2rem] border border-slate-100 shadow-lg">
+            <span className="text-slate-400 text-[10px] font-black uppercase tracking-[0.3em]">
               Instant Connect:
             </span>
-            <div className="h-px w-8 bg-slate-300 hidden sm:block" />
+            <div className="h-px w-8 bg-slate-200 hidden sm:block" />
             <a
               href="tel:+251911517628"
-              className="flex items-center gap-2 text-sm font-medium text-[#2a5da5] hover:text-[#ff7b16] transition-colors"
+              className="flex items-center gap-2 text-sm font-bold text-[#2a5da5] hover:opacity-70 transition-all transform hover:scale-110"
             >
               <Phone size={16} strokeWidth={3} /> Call Now
             </a>
             <a
               href="mailto:Pro2actives@gmail.com"
-              className="flex items-center gap-2 text-sm font-medium text-[#ff7b16] hover:text-[#2a5da5] transition-colors"
+              className="flex items-center gap-2 text-sm font-bold text-[#ff7b16] hover:opacity-70 transition-all transform hover:scale-110"
             >
               <Mail size={16} strokeWidth={3} /> Send Email
             </a>
@@ -569,17 +545,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
             ].map((item, index) => (
               <div
                 key={index}
-                role="button"
-                tabIndex={0}
-                aria-label={`View ${item.title} image larger`}
-                onClick={() => setSelectedShopImage(item)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    setSelectedShopImage(item);
-                  }
-                }}
-                className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 aspect-[4/3] transform hover:-translate-y-2 cursor-zoom-in"
+                className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 aspect-[4/3] transform hover:-translate-y-2"
               >
                 <img
                   src={item.img}
@@ -619,17 +585,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
             ].map((item, index) => (
               <div
                 key={index}
-                role="button"
-                tabIndex={0}
-                aria-label={`View ${item.title} image larger`}
-                onClick={() => setSelectedShopImage(item)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    setSelectedShopImage(item);
-                  }
-                }}
-                className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 aspect-[4/3] transform hover:-translate-y-2 cursor-zoom-in"
+                className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 aspect-[4/3] transform hover:-translate-y-2"
               >
                 <img
                   src={item.img}
@@ -649,41 +605,6 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
           </div>
         </div>
       </section>
-
-      {selectedShopImage && (
-        <div
-          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
-          onClick={() => setSelectedShopImage(null)}
-          role="presentation"
-        >
-          <div
-            className="relative w-full max-w-6xl h-[85vh] flex items-center justify-center"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              aria-label="Close image viewer"
-              onClick={() => setSelectedShopImage(null)}
-              className="absolute top-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-900 shadow-lg transition-colors hover:bg-[#ff7b16] hover:text-white"
-            >
-              <X size={22} />
-            </button>
-            <img
-              src={selectedShopImage.img}
-              alt={`${selectedShopImage.title} — ${selectedShopImage.subtitle}`}
-              className="max-h-full max-w-full rounded-xl object-contain shadow-2xl"
-            />
-            <div className="absolute bottom-0 left-0 right-0 rounded-b-xl bg-gradient-to-t from-black/70 to-transparent px-5 pb-5 pt-12 text-white">
-              <p className="text-base font-semibold">
-                {selectedShopImage.title}
-              </p>
-              <p className="text-sm text-white/85">
-                {selectedShopImage.subtitle}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Our Office Section */}
       <section
@@ -1102,7 +1023,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
                   </div>
                   <div>
                     <p className="text-white font-bold text-lg">
-                      Garad Building, 11th Floor
+                      Garad Building, 1st Floor
                     </p>
                     <p className="text-slate-400 text-sm font-medium">
                       Kazanchis Area, Business District
@@ -1169,7 +1090,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
           {teamMembers.map((member, index) => (
             <div key={index} className="group relative">
               <div
