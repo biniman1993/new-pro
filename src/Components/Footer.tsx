@@ -98,7 +98,7 @@ const Footer = () => {
     {
       icon: Music2,
       label: "TikTok",
-      href: "https://tiktok.com/@proactivetradingplc",
+      href: "https://www.tiktok.com/@proactivetradinget",
     },
   ];
 

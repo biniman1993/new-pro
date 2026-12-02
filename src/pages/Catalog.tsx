@@ -1128,10 +1128,22 @@ const Catalog = () => {
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
       {/* Header with Gradient */}
-      <header className="relative overflow-hidden mt-8 sm:mt-10 md:mt-10 lg:mt-16 xl:mt-20 ">
+      <header className="relative overflow-hidden mt-0">
         <div className="absolute inset-0 bg-gradient-to-r from-[#2a5da5] to-[#143057] z-0" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center opacity-15"
+          style={{
+            backgroundImage:
+              'url("https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=2000")',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#2a5da5]/70 to-[#143057]/70"
+        />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 py-16 md:py-20 mb-6 text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 pt-[96px] pb-16 sm:pt-[104px] md:pt-[120px] md:pb-20 lg:pt-[144px] xl:pt-[160px] mb-6 text-center">
           {/* Mobile/Tablet Category Dropdown - Only visible on screens below lg */}
           <div
             className="lg:hidden flex justify-center mb-6 relative z-30"

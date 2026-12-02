@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import switchImage from "../../assets/cisco.webp";
 // Import all brand logos
 import appleLogo from "../../assets/brandslogo/apple.webp"; 
 import microsoftLogo from "../../assets/brandslogo/Microsoft.webp";
@@ -204,12 +205,18 @@ const Brands = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden pt-[40px] md:pt-[60px] lg:pt-[90px] xl:pt-[90px] 2xl:pt-[90px]">
+    <div className="min-h-screen bg-background overflow-x-hidden">
       {/* Header */}
       <header className="relative overflow-hidden mb-32">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2a5da5] to-[#143057] z-0" />
+        <div className="absolute inset-0 bg-[#143057]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center opacity-50"
+          style={{ backgroundImage: `url(${switchImage})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2a5da5]/90 to-[#143057]/90" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-[rgba(28,76,151,0.2)] rounded-full blur-[3rem] -translate-x-1/2 translate-y-1/2" />
-        <div className="relative z-10 max-w-5xl mx-auto px-4 py-16 text-center">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 pt-[104px] pb-16 md:pt-[124px] lg:pt-[154px] text-center">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

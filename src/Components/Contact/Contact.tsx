@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 import React, {
   useState,
   FormEvent,
@@ -7,6 +9,7 @@ import React, {
 } from "react";
 
 import emailjs from "@emailjs/browser";
+import contactHeroImage from "../../assets/contact page.jpeg";
 import shopImage from "../../assets/shop/shop0.webp";
 import shopImage2 from "../../assets/shop/shop1.webp";
 import shopImage3 from "../../assets/shop/shop2.webp";
@@ -171,6 +174,12 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
       email: "DegimTsegaye@gmail.com",
       phone: "+251903712398",
     },
+    {
+      name: "Biniyam Abera",
+      role: "IT Coordinator",
+      email: "biniyamaberagirma@gmail.com",
+      phone: "0902914538",
+    },
   ];
 
   const faqItems = [
@@ -217,12 +226,23 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-32 pb-20 bg-gradient-to-br from-[#143057] via-[#2a5da5] to-[#143057]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center opacity-20"
+          style={{
+            backgroundImage: `url(${contactHeroImage})`,
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-br from-[#143057]/60 via-[#143057]/45 to-[#143057]/70"
+        />
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#ff7b16]/10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3 animate-pulse" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#2a5da5]/20 rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/3 animate-pulse" />
         <div className="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-gradient-to-r from-[#ff7b16]/5 to-[#2a5da5]/5 rounded-full blur-3xl transform -translate-x-1/2 -translate-y-1/2" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 text-center -mt-8 sm:-mt-12 md:-mt-16 lg:mt-0">
-          <div className="inline-block px-6 py-2 bg-white/20 backdrop-blur-sm rounded-full border border-white/30 text-white font-semibold text-sm uppercase tracking-wider mb-6 animate-fade-in">
+          <div className="inline-block px-6 py-2 bg-[#ff8419]/15 backdrop-blur-sm rounded-full border border-[#ff8419]/40 text-[#ffb266] font-semibold text-sm uppercase tracking-wider mb-6 animate-fade-in">
             Get in Touch
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 animate-slide-up">
@@ -243,7 +263,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
                 className="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-6 flex items-center gap-4 hover:bg-white/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl animate-slide-up"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center text-[#2a5da5] shadow-lg transform hover:rotate-12 transition-transform duration-300">
+                <div className="w-14 h-14 bg-[#ff8419]/15 border border-[#ff8419]/25 rounded-xl flex items-center justify-center text-[#ff8419] shadow-lg transform hover:rotate-12 transition-transform duration-300">
                   <stat.icon size={24} />
                 </div>
                 <div>
@@ -1076,7 +1096,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
           {teamMembers.map((member, index) => (
             <div key={index} className="group relative">
               <div

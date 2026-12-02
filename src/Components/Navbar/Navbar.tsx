@@ -66,6 +66,21 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isProductsOpen, setIsProductsOpen] = useState(false); // ADD THIS
+  const [isScrolled, setIsScrolled] = useState(window.scrollY > 12);
+  const transparentHeaderPages = ["/about", "/shop", "/brand", "/contact"];
+  const isTransparentHeaderPage = transparentHeaderPages.some(
+    (page) => location.pathname === page || location.pathname.startsWith(`${page}/`),
+  );
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setIsScrolled(window.scrollY > 12);
+  }, [location.pathname]);
 
   // Add this after your useState declarations
   useEffect(() => {
@@ -97,7 +112,13 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-gradient-to-r from-[#2a5da5] to-[#143057] ">
+    <nav
+      className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
+        isTransparentHeaderPage && !isScrolled
+          ? "bg-transparent"
+          : "bg-gradient-to-r from-[#2a5da5] to-[#143057]"
+      }`}
+    >
       <div className="border-b border-white/10">
         <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
@@ -127,10 +148,10 @@ const Navbar = () => {
                 {/* Brand Logo Section - Modern Typography */}
                 <div className="flex items-center gap-3 group mt-2 select-none">
                   <div className="flex flex-col justify-center">
-                    <span className="text-white font-black text-[16px] leading-none tracking-[-0.02em]  transition-colors duration-300 font-['Inter',sans-serif] select-none">
+                    <span className="text-white font-medium text-[17px] leading-none tracking-[-0.02em]  transition-colors duration-300 font-sans select-none">
                       PROACTIVE
                     </span>
-                    <span className="text-[9px] text-white/70 tracking-[0.3em] font-semibold uppercase mt-0.5 ml-[0px] font-['Poppins',sans-serif] group-hover:text-white/90 transition-colors duration-300 select-none">
+                    <span className="text-[12px] text-white/70 tracking-[0.3em] font-medium uppercase mt-0.5 ml-[0px] font-sans group-hover:text-white/90 transition-colors duration-300 select-none">
                       TRADING
                     </span>
                   </div>
@@ -153,7 +174,8 @@ const Navbar = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className=" lg:w-[200px] xl:w-[200px]    pl-10 pr-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-[ff9800] focus:bg-white/15 transition-all duration-300"
+                  autoComplete="off"
+                  className="lg:w-[200px] xl:w-[200px] pl-10 pr-4 py-2 rounded-full bg-transparent border border-white/20 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2  transition-all duration-300"
                 />
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70 group-hover:text-[#F97316] transition-colors duration-300" />
               </div>
@@ -164,7 +186,7 @@ const Navbar = () => {
               {/* Phone */}
               <a
                 href="tel:+251911517628"
-                className="group relative flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium overflow-hidden transition-all duration-300 hover:scale-105 hover:bg-gradient-to-r hover:from-blue-500/20 hover:to-cyan-500/20 hover:border-blue-400/60 hover:shadow-lg hover:shadow-blue-500/30"
+                className="group relative flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 text-white text-sm font-medium overflow-hidden transition-all duration-300 hover:scale-105 hover:bg-gradient-to-r hover:from-blue-500/20 hover:to-cyan-500/20 hover:border-blue-400/60 hover:shadow-lg hover:shadow-blue-500/30"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-500"></div>
                 <Phone className="w-4 h-4 transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-300 group-hover:text-blue-300" />
@@ -176,7 +198,7 @@ const Navbar = () => {
               {/* Email */}
               <a
                 href="mailto:Pro2actives@gmail.com"
-                className="group relative flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium overflow-hidden transition-all duration-300 hover:scale-105 hover:bg-gradient-to-r hover:from-orange-500/20 hover:to-yellow-500/20 hover:border-orange-400/60 hover:shadow-lg hover:shadow-orange-500/30"
+                className="group relative flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 text-white text-sm font-medium overflow-hidden transition-all duration-300 hover:scale-105 hover:bg-gradient-to-r hover:from-orange-500/20 hover:to-yellow-500/20 hover:border-orange-400/60 hover:shadow-lg hover:shadow-orange-500/30"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-500"></div>
                 <Mail className="w-4 h-4 transform group-hover:-rotate-12 group-hover:scale-110 transition-all duration-300 group-hover:text-orange-300" />
@@ -243,10 +265,10 @@ const Navbar = () => {
     
     {/* Brand Text - MATCHES DESKTOP STYLE */}
     <div className="flex flex-col justify-center">
-      <span className="text-white font-black text-[18px] leading-none tracking-[-0.02em] font-['Inter',sans-serif]">
+      <span className="text-white font-medium text-[18px] leading-none tracking-[-0.02em] font-sans">
         PROACTIVE
       </span>
-      <span className="text-[9px] text-white/70 tracking-[0.3em] font-semibold uppercase mt-0.5 font-['Poppins',sans-serif]">
+      <span className="text-[9px] text-white/70 tracking-[0.3em] font-medium uppercase mt-0.5 font-sans">
         TRADING
       </span>
     </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import aboutHeroImage from "../../assets/back pro.jpeg";
 import {
   Target,
   Eye,
@@ -342,7 +343,17 @@ const About = () => {
     <div className="font-['Inter'] bg-white min-h-screen overflow-x-hidden relative">
       {/* Hero Section */}
       <section className="relative overflow-hidden h-[50vh] sm:h-[60vh] md:h-[60vh] lg:h-[75vh] xl:h-[75vh] pt-[50px] sm:pt-[60px] md:pt-[80px] lg:pt-[80px] xl:pt-[70px] bg-gradient-to-r from-[#2a5da5] to-[#0a0e27]">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2a5da5] to-[#143057] z-0" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center opacity-25 z-0"
+          style={{
+            backgroundImage: `url(${aboutHeroImage})`,
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#2a5da5]/70 to-[#143057]/65 z-0"
+        />
 
         {/* Decorative Elements - Responsive sizing */}
         <div className="absolute top-0 right-0 w-32 sm:w-40 md:w-48 lg:w-64 h-32 sm:h-40 md:h-48 lg:h-64 bg-[#e67817]/10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2" />

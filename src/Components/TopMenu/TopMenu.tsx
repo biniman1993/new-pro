@@ -6,7 +6,7 @@ const TopMenu = () => {
   const location = useLocation();
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [lastScrollY, setLastScrollY] = useState(window.scrollY);
   // NEW LINE 1: Add selected category state
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
@@ -97,6 +97,7 @@ const TopMenu = () => {
   const isWhiteTextPage = whiteTextPages.some(page => 
     location.pathname.startsWith(page)
   );
+  const isTransparentAtTop = isWhiteTextPage && lastScrollY <= 12;
 
   const menuItems = Object.keys(menuData);
 
@@ -137,7 +138,7 @@ const TopMenu = () => {
     <nav
       className={`fixed  md:top-[65px] lg:top-[64.5px] xl:top-[65px] 2xl:top-[64.5px] min-[2560px]:top-[64.5px]   left-0 w-full z-[100] h-[45px] flex items-center justify-center
         transition-all duration-300 ease-in-out font-['Inter'] font-semibold uppercase tracking-wider
-        bg-gradient-to-r from-[#2a5da5] to-[#143057]
+        ${isTransparentAtTop ? "bg-transparent" : "bg-gradient-to-r from-[#2a5da5] to-[#143057]"}
         ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"}
         hidden lg:flex overflow-visible`}
     >
