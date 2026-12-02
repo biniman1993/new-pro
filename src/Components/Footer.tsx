@@ -137,10 +137,10 @@ const Footer = () => {
           position: relative;
           max-width: 80rem;
           margin: 0 auto;
-          padding: 1.5rem 1.25rem;
+          padding: 1.5rem 1.25rem 0.5rem;
         }
-        @media (min-width: 640px) { .footer-content { padding: 2rem 2rem; } }
-        @media (min-width: 1024px) { .footer-content { padding: 2.5rem 2rem; } }
+        @media (min-width: 640px) { .footer-content { padding: 2rem 2rem 0.5rem; } }
+        @media (min-width: 1024px) { .footer-content { padding: 2.5rem 2rem 0.5rem; } }
         .footer-grid {
           display: grid;
           grid-template-columns: 1fr;
@@ -152,7 +152,7 @@ const Footer = () => {
         .footer-brand-title {
           font-size: 1.5rem;
           font-weight: 700;
-          margin-bottom: 0.75rem;
+          margin-bottom: 0.25rem;
           color: #ffffff;
         }
         @media (min-width: 640px) { .footer-brand-title { font-size: 1.875rem; } }
@@ -187,6 +187,7 @@ const Footer = () => {
           flex-shrink: 0;
           transition: background 0.3s;
         }
+        .footer-contact-icon svg { color: #e67817; }
         .footer-contact-link:hover .footer-contact-icon {
           background: rgba(230,120,23,0.2);
         }
@@ -229,6 +230,14 @@ const Footer = () => {
           border-radius: 50%;
           background: #e67817;
           display: inline-block;
+        }
+        .footer-title-accent {
+          width: 4rem;
+          height: 3px;
+          border-radius: 9999px;
+          margin: -0.75rem 0 1.25rem;
+          background: linear-gradient(90deg, transparent 0%, #F97316 25%, #eab308 50%, #F97316 75%, transparent 100%);
+          box-shadow: 0 0 8px rgba(249, 115, 22, 0.35);
         }
 
         .footer-link-list { list-style: none; padding: 0; margin: 0; }
@@ -321,6 +330,14 @@ const Footer = () => {
           color: rgba(176,190,197,0.4);
           font-size: 0.75rem;
         }
+        .footer-bottom-accent {
+          width: 6rem;
+          height: 3px;
+          margin: 0.5rem auto 0;
+          border-radius: 9999px;
+          background: linear-gradient(90deg, transparent 0%, #F97316 25%, #eab308 50%, #F97316 75%, transparent 100%);
+          box-shadow: 0 0 8px rgba(249, 115, 22, 0.35);
+        }
       `}</style>
 
       <footer className="footer-wrapper">
@@ -341,8 +358,8 @@ const Footer = () => {
                 Proactive <span>Trading</span>
               </h2>
               <p className="footer-desc">
-                Your trusted partner for cutting-edge technology solutions.
-                Delivering premium electronics across Ethiopia.
+                Your trusted partner for your electronic needs across Ethiopia.
+            
               </p>
 
               <div
@@ -401,6 +418,7 @@ const Footer = () => {
                 <span className="footer-col-dot" />
                 Menu
               </h3>
+              <div className="footer-title-accent" />
               <ul className="footer-link-list">
                 {shopCategories.map((item) => (
                   <li key={item.name}>
@@ -423,6 +441,7 @@ const Footer = () => {
                 <span className="footer-col-dot" />
                 Company
               </h3>
+              <div className="footer-title-accent" />
               <ul className="footer-link-list">
                 {company.map((item) => (
                   <li key={item.name}>
@@ -445,6 +464,7 @@ const Footer = () => {
                 <span className="footer-col-dot" />
                 Contact
               </h3>
+              <div className="footer-title-accent" />
               <ul className="footer-link-list">
                 {support.map((item) => (
                   <li key={item.name}>
@@ -460,21 +480,7 @@ const Footer = () => {
                 ))}
               </ul>
 
-              <div className="footer-newsletter">
-                <p className="footer-newsletter-title">
-                  Stay updated with deals
-                </p>
-                <div className="footer-newsletter-row">
-                  <input
-                    type="email"
-                    placeholder="Your email"
-                    className="footer-newsletter-input"
-                  />
-                  <button className="footer-newsletter-btn">
-                    <ArrowRight size={16} />
-                  </button>
-                </div>
-              </div>
+              
             </div>
           </div>
 
@@ -487,6 +493,7 @@ const Footer = () => {
               Delivering Technology Across Ethiopia 🇪🇹
             </p>
           </div>
+          <div className="footer-bottom-accent" />
         </div>
       </footer>
     </>

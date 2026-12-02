@@ -5,7 +5,6 @@ import {
   Package,
   ArrowRight,
   X,
-  Star,
   Phone,
   MessageCircle,
   Send,
@@ -15,7 +14,7 @@ import {
 const ProductCard = React.memo(({ product, index, hasAnimated, onOpenModal, discount }) => (
   <div
     onClick={() => onOpenModal(product)}
-    className={`bg-white rounded-lg shadow-sm hover:shadow-lg transition-[transform,shadow,border-color] duration-500 overflow-hidden group cursor-pointer border border-gray-100 hover:border-blue-300 ${
+    className={`bg-white rounded-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-[transform,shadow,border-color] duration-500 overflow-hidden group cursor-pointer border border-gray-100 hover:border-blue-300 ${
       hasAnimated ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
     }`}
     style={{ transitionDelay: `${index * 50}ms` }} // Reduced delay for snappier feel
@@ -85,6 +84,17 @@ const Products = React.forwardRef(
     const [showContactOptions, setShowContactOptions] = useState(false);
     const containerRef = useRef(null);
     const navigate = useNavigate();
+
+    useEffect(() => {
+      if (!isModalOpen) return;
+
+      const previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+
+      return () => {
+        document.body.style.overflow = previousBodyOverflow;
+      };
+    }, [isModalOpen]);
 
     const discountPercentages = useMemo(() => ["20", "15", "10", "25", "5", "30", "12", "18"], []);
 
@@ -249,16 +259,12 @@ const ProductModal = ({ product, onClose, showContactOptions, setShowContactOpti
             <div className="relative bg-white max-w-4xl w-full max-h-[90vh] animate-modal-enter shadow-2xl flex flex-col rounded-2xl overflow-hidden">
                 <button onClick={onClose} className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 hover:bg-[#ff7b16] rounded-full flex items-center justify-center shadow-lg"><X size={20}/></button>
                 <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
-                    <div className="md:w-1/2 bg-gradient-to-br from-[#ffffff] to-[#f7faff] flex items-center justify-center">
-                        <img src={product.image} alt={product.name} className="w-full h-full object-contain p-4" />
+                    <div className="group md:w-1/2 bg-gradient-to-br from-[#ffffff] to-[#f7faff] flex items-center justify-center overflow-hidden">
+                        <img src={product.image} alt={product.name} className="w-full h-full object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105" />
                     </div>
                     <div className="md:w-1/2 flex flex-col overflow-hidden p-6 lg:p-8">
                         <div className="flex-1 overflow-y-auto space-y-4">
                             <h2 className="text-xl md:text-3xl font-bold text-gray-900">{product.name}</h2>
-                            <div className="flex items-center gap-1">
-                                {[...Array(5)].map((_, i) => <Star key={i} size={16} className={i < 4 ? "text-[#ff7b16] fill-current" : "text-gray-300"} />)}
-                                <span className="text-sm text-gray-600 ml-2">4.8 (1.2k+ reviews)</span>
-                            </div>
                             <p className="text-gray-600 leading-relaxed">{product.description || "High-performance product."}</p>
                             <div className="space-y-3">
                                 <h3 className="font-semibold text-gray-900">Specifications:</h3>

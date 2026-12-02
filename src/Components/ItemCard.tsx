@@ -3,7 +3,6 @@ import {
   Package,
   ArrowRight,
   X,
-  Star,
   Phone,
   MessageCircle,
   Send,
@@ -64,7 +63,7 @@ const ItemCard = ({ product }: ItemCardProps) => {
 
   return (
     <>
-      <div className="bg-white rounded-lg shadow-sm hover:shadow-lg  transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100 hover:border-blue-300">
+      <div className="bg-white rounded-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden group cursor-pointer border border-gray-100 hover:border-blue-300">
         {/* Original image size restored - h-48 */}
         <div
           className="relative h-50  bg-white overflow-hidden"
@@ -182,11 +181,11 @@ const ItemCard = ({ product }: ItemCardProps) => {
 
             <div className="flex flex-col md:flex-row h-full max-h-[90vh] overflow-hidden">
               {/* Left side - Image */}
-              <div className="md:w-1/2 bg-gradient-to-br from-[#ffffff] to-[#f7faff] flex items-center justify-center p-4">
+              <div className="group relative md:w-1/2 bg-gradient-to-br from-[#ffffff] to-[#f7faff] flex items-center justify-center p-4 overflow-hidden">
                 <img
                   src={selectedProduct.image}
                   alt={selectedProduct.name}
-                  className="w-full max-h-[200px] md:max-h-[500px] object-contain"
+                  className="w-full max-h-[200px] md:max-h-[500px] object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
@@ -197,24 +196,6 @@ const ItemCard = ({ product }: ItemCardProps) => {
                   <h2 className="text-2xl md:text-3xl font-bold text-gray-900 pr-8">
                     {selectedProduct.name}
                   </h2>
-
-                  {/* Rating Stars */}
-                  <div className="flex items-center gap-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        size={16}
-                        className={
-                          i < 4
-                            ? "text-[#ff7b16] fill-current"
-                            : "text-gray-300"
-                        }
-                      />
-                    ))}
-                    <span className="text-sm text-gray-600 ml-2">
-                      4.8 (1.2k+ reviews)
-                    </span>
-                  </div>
 
                   <p className="text-gray-600 leading-relaxed">
                     {selectedProduct.description ||

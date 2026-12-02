@@ -55,7 +55,14 @@ const CustomNavLink = ({
       {...props}
     >
       {children}
-      <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#F97316] to-yellow-500 transition-all duration-300 group-hover:w-full"></span>
+      <span
+        className="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent 0%, #F97316 25%, #eab308 50%, #F97316 75%, transparent 100%)",
+          boxShadow: "0 0 8px rgba(249, 115, 22, 0.35)",
+        }}
+      />
     </NavLink>
   );
 };

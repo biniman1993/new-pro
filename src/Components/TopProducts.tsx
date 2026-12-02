@@ -69,7 +69,14 @@ export default function TopProducts({ onViewMore }: TopProductsProps) {
           >
             Most Popular <span className="text-[#e67817]">Products</span>
           </h2>
-          <div className={`mt-3 h-1 w-20 mx-auto bg-[#f58a39e5] rounded-full transition-all duration-1000 delay-300 ${visible ? "scale-x-100" : "scale-x-0"}`} />
+          <div
+            className={`mt-3 h-1 w-20 mx-auto rounded-full transition-all duration-1000 delay-300 ${visible ? "scale-x-100" : "scale-x-0"}`}
+            style={{
+              background:
+                "linear-gradient(90deg, transparent 0%, #F97316 25%, #eab308 50%, #F97316 75%, transparent 100%)",
+              boxShadow: "0 0 8px rgba(249, 115, 22, 0.35)",
+            }}
+          />
         </div>
 
         {/* GRID LOGIC: 

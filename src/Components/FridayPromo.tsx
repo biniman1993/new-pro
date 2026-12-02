@@ -8,7 +8,6 @@ import {
   ChevronRight,
   X,
   ShoppingCart,
-  Star,
   Phone,
   Send,
 } from "lucide-react";
@@ -23,8 +22,6 @@ interface Product {
   image: string;
   description: string;
   features: string[];
-  rating: number;
-  reviews: number;
 }
 
 const FridayPromo = () => {
@@ -70,8 +67,6 @@ const FridayPromo = () => {
         "AC 100–240V power, 155W typical usage",
         "Includes remote, power supply & WiFi antenna",
       ],
-      rating: 4.8,
-      reviews: 1247,
     },
     {
       id: "2",
@@ -100,8 +95,6 @@ const FridayPromo = () => {
         "350W power supply",
         "Tower server form factor",
       ],
-      rating: 4.6,
-      reviews: 892,
     },
     {
       id: "3",
@@ -128,8 +121,6 @@ const FridayPromo = () => {
         "Rails & Cable Management Arm (RK & CM) included",
         "Power Supply: Dual (1+1) 550W",
       ],
-      rating: 4.9,
-      reviews: 2156,
     },
     {
       id: "4",
@@ -156,8 +147,6 @@ const FridayPromo = () => {
         "Double-sided printing & scanning",
         " Massive paper capacity",
       ],
-      rating: 4.7,
-      reviews: 1678,
     },
     {
       id: "5",
@@ -184,8 +173,6 @@ const FridayPromo = () => {
         "Paper Capacity: Up to 580 sheets",
         "Toner Yield: Up to 10,200 pages (Black)",
       ],
-      rating: 4.5,
-      reviews: 734,
     },
     {
       id: "6",
@@ -213,8 +200,6 @@ const FridayPromo = () => {
         "Paper Capacity: 100 sheets (30-sheet output)",
         "Connectivity: USB, WiFi, Wi-Fi Direct",
       ],
-      rating: 4.4,
-      reviews: 543,
     },
   ];
 
@@ -380,11 +365,11 @@ const FridayPromo = () => {
             <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
               {/* Left side - Image */}
               <div className="md:w-1/2 flex-shrink-0">
-                <div className="relative w-full h-64 md:h-full bg-gradient-to-br from-[#ffffff] to-[#f7faff] flex items-center justify-center overflow-hidden">
+                <div className="group relative w-full h-64 md:h-full bg-gradient-to-br from-[#ffffff] to-[#f7faff] flex items-center justify-center overflow-hidden">
                   <img
                     src={selectedProduct.image}
                     alt={selectedProduct.title}
-                    className="w-full h-full object-contain p-4"
+                    className="w-full h-full object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div className="absolute top-4 left-4 bg-gradient-to-r from-[#2a5da5] to-[#2a5da5] text-white font-bold px-3 py-1 rounded-full text-sm shadow-lg">
                     -{selectedProduct.discount}%
@@ -399,26 +384,6 @@ const FridayPromo = () => {
                     <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
                       {selectedProduct.title}
                     </h2>
-
-                    <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            size={16}
-                            className={
-                              i < Math.floor(selectedProduct.rating)
-                                ? "text-[#F97316] fill-current"
-                                : "text-gray-300"
-                            }
-                          />
-                        ))}
-                      </div>
-                      <span className="text-sm text-gray-600">
-                        {selectedProduct.rating} ({selectedProduct.reviews}{" "}
-                        reviews)
-                      </span>
-                    </div>
 
                     <p className="text-gray-600 leading-relaxed">
                       {selectedProduct.description}

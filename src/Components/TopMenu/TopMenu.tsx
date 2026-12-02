@@ -97,6 +97,7 @@ const TopMenu = () => {
   const isWhiteTextPage = whiteTextPages.some(page => 
     location.pathname.startsWith(page)
   );
+  const isHomePage = location.pathname === "/";
   const isTransparentAtTop = isWhiteTextPage && lastScrollY <= 12;
 
   const menuItems = Object.keys(menuData);
@@ -157,8 +158,13 @@ const TopMenu = () => {
 
             {/* Animated Underline - ONLY CHANGED THIS LINE */}
             <span
-              className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] bg-gradient-to-r from-[#ff9800] to-[#F97316] transition-all duration-300 ease-out
+              className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] transition-all duration-300 ease-out
                 ${hoveredItem === item ? "w-4/5 scale-x-100" : "w-0 scale-x-0"}`}
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent 0%, #F97316 25%, #eab308 50%, #F97316 75%, transparent 100%)",
+                boxShadow: "0 0 8px rgba(249, 115, 22, 0.35)",
+              }}
             />
 
             {/* Dropdown Container */}
@@ -199,7 +205,7 @@ const TopMenu = () => {
                       </div>
 
                       <span className={`text-[14px] font-semibold transition-all duration-300 group-hover:text-[#F97316] ${
-                        isWhiteTextPage ? 'text-white' : 'text-gray-800'
+                        isHomePage ? 'text-gray-800' : 'text-white'
                       }`}>
                         {sub}
                       </span>
