@@ -42,6 +42,19 @@ const ScrollToTop = () => {
   useEffect(() => {
     // Fixed: "instant" is not standard, using 0,0 works everywhere
     window.scrollTo(0, 0);
+
+    // Keep the canonical URL aligned with the current client-side route.
+    const canonicalUrl = `https://www.proactivetradinget.com${pathname}`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalUrl;
+
+    const openGraphUrl = document.querySelector('meta[property="og:url"]');
+    if (openGraphUrl) openGraphUrl.content = canonicalUrl;
   }, [pathname]);
 
   return null;

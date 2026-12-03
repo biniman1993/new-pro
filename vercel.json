@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "proactivetradinget.com"
+        }
+      ],
+      "destination": "https://www.proactivetradinget.com/$1",
+      "statusCode": 301
+    }
+  ]
+}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://proactivetradinget.com/sitemap.xml
-Host: https://proactivetradinget.com
+Sitemap: https://www.proactivetradinget.com/sitemap.xml
+Host: https://www.proactivetradinget.com
