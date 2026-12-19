@@ -45,6 +45,14 @@ import {
   ExternalLink, // Make sure these exist
 } from "lucide-react";
 
+const contactHeroImage =
+  "https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=2400";
+
+if (typeof window !== "undefined") {
+  const contactHeroPreload = new Image();
+  contactHeroPreload.src = contactHeroImage;
+}
+
 const Contact = () => {
   const [activeSection, setActiveSection] = useState("Contact");
   const formRef = useRef<HTMLFormElement>(null);
@@ -221,10 +229,9 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
       <section className="relative overflow-hidden pt-32 pb-20 bg-gradient-to-br from-[#143057] via-[#2a5da5] to-[#143057]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center opacity-15 z-0"
+          className="absolute inset-0 bg-cover bg-center opacity-15 z-0 animate-[contactHeroImageFadeIn_500ms_ease-out]"
           style={{
-            backgroundImage:
-              'url("https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=2400")',
+            backgroundImage: `url("${contactHeroImage}")`,
           }}
         />
         <div

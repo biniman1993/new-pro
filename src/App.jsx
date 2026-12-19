@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { Analytics } from '@vercel/analytics/react'; // Add this import
 
 // ========== COMPONENTS (All your original imports preserved) ==========
@@ -18,12 +18,14 @@ import FridayPromo from "./Components/FridayPromo.js";
 import HeroSection from "./Components/HeroSection.tsx";
 import Contact from "./Components/Contact/Contact.jsx";
 import AboutCards from "./Components/AboutCard";
-import DataCenterPage from "./Components/DataCenterPage";
 import Why from "./Components/Why.tsx";
 import LetUsMeet from "./Components/LetUsMeet";
 import BrandShowcase from "./Components/BrandShowcase.tsx";
 import Catalog from "./pages/Catalog.js";
 import NewArrivals from "./Components/NewArrivals.tsx"; 
+import BlogHome from "./Components/Blog/BlogHome.jsx";
+import BlogArticle from "./Components/Blog/BlogArticle.jsx";
+import BlogIndex from "./Components/Blog/BlogIndex.jsx";
  // NEW: Import NewArrivals component
 // ========== DATA (Preserved exactly) ==========
 import {
@@ -112,13 +114,15 @@ const App = () => {
           </Route>
           
           {/* ===== OTHER PAGES ===== */}
-          <Route path="/datacenter" element={<DataCenterPage />} />
+          <Route path="/datacenter" element={<Navigate to="/" replace />} />
           <Route path="/brand" element={<Brand />} />
           <Route path="/shop" element={<Catalog />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/login" element={<Login />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/:slug" element={<BlogArticle />} />
 
           {/* ===== PRODUCT CATEGORY PAGES ===== */}
           <Route
@@ -228,6 +232,7 @@ const App = () => {
                 <BrandShowcase />
                 <AboutCards />
                 <LetUsMeet />
+                <BlogHome />
               
               </div>
             }

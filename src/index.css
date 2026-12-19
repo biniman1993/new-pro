@@ -34,7 +34,7 @@ body.menu-open {
 
 /* Smooth transitions */
 * {
-  transition-property: color, background-color, border-color, transform, box-shadow;
+  transition-property: color, background-color, border-color, box-shadow;
   transition-duration: 200ms;
 }
 
@@ -64,4 +64,24 @@ html {
     -webkit-background-clip: text;
     background-clip: text;
   }
+}
+
+@keyframes aboutHeroImageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.25; }
+}
+
+@keyframes brandHeroImageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.5; }
+}
+
+@keyframes contactHeroImageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.15; }
+}
+
+@keyframes blogCardsEnter {
+  from { opacity: 0.65; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
 }

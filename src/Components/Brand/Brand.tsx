@@ -3,6 +3,12 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import switchImage from "../../assets/cisco.webp";
+
+// Begin loading the hero image before the Brand route is rendered.
+if (typeof window !== "undefined") {
+  const brandHeroPreload = new Image();
+  brandHeroPreload.src = switchImage;
+}
 // Import all brand logos
 import appleLogo from "../../assets/brandslogo/apple.webp"; 
 import microsoftLogo from "../../assets/brandslogo/Microsoft.webp";
@@ -211,7 +217,7 @@ const Brands = () => {
         <div className="absolute inset-0 bg-[#143057]" />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center opacity-50"
+          className="absolute inset-0 bg-cover bg-center opacity-50 animate-[brandHeroImageFadeIn_500ms_ease-out]"
           style={{ backgroundImage: `url(${switchImage})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#2a5da5]/90 to-[#143057]/90" />

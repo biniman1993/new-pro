@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import aboutHeroImage from "../../assets/back pro.jpeg";
+
+// Start fetching the hero image as soon as this page module is loaded.
+if (typeof window !== "undefined") {
+  const aboutHeroPreload = new Image();
+  aboutHeroPreload.src = aboutHeroImage;
+}
 import {
   Target,
   Eye,
@@ -345,7 +351,7 @@ const About = () => {
       <section className="relative overflow-hidden h-[50vh] sm:h-[60vh] md:h-[60vh] lg:h-[75vh] xl:h-[75vh] pt-[50px] sm:pt-[60px] md:pt-[80px] lg:pt-[80px] xl:pt-[70px] bg-gradient-to-r from-[#2a5da5] to-[#0a0e27]">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center opacity-25 z-0"
+          className="absolute inset-0 bg-cover bg-center opacity-25 z-0 animate-[aboutHeroImageFadeIn_500ms_ease-out]"
           style={{
             backgroundImage: `url(${aboutHeroImage})`,
           }}
