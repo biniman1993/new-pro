@@ -12,6 +12,7 @@ import {
   Music2,
   ArrowRight,
   ChevronRight,
+  Code2,
 } from "lucide-react";
 import footerBg from "../assets/footer-bg.webp";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -323,11 +324,27 @@ const Footer = () => {
         }
         @media (min-width: 640px) { .footer-bottom { flex-direction: row; } }
         .footer-bottom-text {
-          color: rgba(176,190,197,0.6);
+          color: rgba(255,255,255,0.68);
           font-size: 0.75rem;
         }
+        .footer-developer {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          color: rgba(255,255,255,0.68);
+          font-size: 0.75rem;
+        }
+        .footer-developer-name { font-weight: 700; }
+        .footer-developer > svg { color: #e67817; }
+        .footer-developer-phone {
+          display: inline-flex;
+          align-items: center;
+          color: #e67817;
+          transition: color 0.2s, transform 0.2s;
+        }
+        .footer-developer-phone:hover { color: #fb923c; transform: scale(1.1); }
         .footer-bottom-flag {
-          color: rgba(176,190,197,0.4);
+          color: rgba(255,255,255,0.68);
           font-size: 0.75rem;
         }
         .footer-bottom-accent {
@@ -488,6 +505,18 @@ const Footer = () => {
           <div className="footer-bottom">
             <p className="footer-bottom-text">
               © {currentYear} Proactive Trading. All rights reserved.
+            </p>
+            <p className="footer-developer">
+              <Code2 size={13} aria-hidden="true" />
+              <span>Developed by <span className="footer-developer-name">Biniyam Abera</span></span>
+              <a
+                href="tel:+251902914538"
+                className="footer-developer-phone"
+                aria-label="Call developer"
+                title="Call developer"
+              >
+                <Phone size={14} aria-hidden="true" />
+              </a>
             </p>
             <p className="footer-bottom-flag">
               Delivering Technology Across Ethiopia 🇪🇹
