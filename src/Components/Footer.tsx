@@ -522,7 +522,7 @@ const Footer = () => {
               Delivering Technology Across Ethiopia 🇪🇹
             </p>
           </div>
-          <div className="footer-bottom-accent" />
+        
         </div>
       </footer>
     </>
